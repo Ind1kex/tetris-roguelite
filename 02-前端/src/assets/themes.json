@@ -1,0 +1,114 @@
+{
+  "version": 2,
+  "note": "原创主题风格（M-01），参数化配置 + Canvas 程序化绘制，无第三方 IP。v0.2：3 色玩法标识（水/火/冰）恒定且优先（M-03），主题只改背景/纹理/粒子；白色基础款为常驻底层画布，主题以图层叠加/渐显切换（S-08 / C-04）。",
+  "base": {
+    "id": "base",
+    "name": "白色基础款",
+    "bg": ["#f4f7fb", "#e6ecf5"],
+    "grid": "rgba(90,115,155,0.24)",
+    "gridStrong": "rgba(55,80,125,0.42)",
+    "frame": "#b9c8de",
+    "text": "#2b3a58",
+    "textDim": "#6f7f9c",
+    "panel": "rgba(255,255,255,0.86)",
+    "accent": "#6c8cff",
+    "blockLight": "#ffffff",
+    "blockShadow": "rgba(30,50,90,0.16)",
+    "blockRadius": 6,
+    "glow": 0.0,
+    "pattern": "plain",
+    "particle": "soft",
+    "vignette": "rgba(0,0,0,0.0)"
+  },
+  "themes": [
+    {
+      "id": "candy",
+      "name": "糖果工坊",
+      "bg": ["#ffe9f2", "#ffd0e4", "#c9e8ff"],
+      "grid": "rgba(150,70,110,0.20)",
+      "gridStrong": "rgba(120,45,90,0.34)",
+      "frame": "#ff9dc4",
+      "text": "#6d3353",
+      "textDim": "#a4648c",
+      "panel": "rgba(255,255,255,0.72)",
+      "accent": "#ff6fa5",
+      "blockLight": "#ffffff",
+      "blockShadow": "rgba(180,60,110,0.22)",
+      "blockRadius": 9,
+      "glow": 0.28,
+      "pattern": "dots",
+      "particle": "candy",
+      "vignette": "rgba(255,120,170,0.06)"
+    },
+    {
+      "id": "cosmos",
+      "name": "星际航行",
+      "bg": ["#0b1030", "#1b2054", "#3a2a6b"],
+      "grid": "rgba(160,190,255,0.16)",
+      "gridStrong": "rgba(160,190,255,0.30)",
+      "frame": "#5b6cff",
+      "text": "#e8eeff",
+      "textDim": "#9aa9d8",
+      "panel": "rgba(20,28,70,0.76)",
+      "accent": "#8ea2ff",
+      "blockLight": "#c9d6ff",
+      "blockShadow": "rgba(80,110,255,0.35)",
+      "blockRadius": 7,
+      "glow": 0.62,
+      "pattern": "stars",
+      "particle": "star",
+      "vignette": "rgba(10,10,40,0.35)"
+    },
+    {
+      "id": "city",
+      "name": "霓虹夜市",
+      "bg": ["#101a2c", "#16324a", "#2a1c46"],
+      "grid": "rgba(120,220,255,0.14)",
+      "gridStrong": "rgba(120,220,255,0.28)",
+      "frame": "#39d6c8",
+      "text": "#e6fbff",
+      "textDim": "#8fb9c9",
+      "panel": "rgba(12,28,44,0.78)",
+      "accent": "#4ff0d0",
+      "blockLight": "#d6fff6",
+      "blockShadow": "rgba(40,220,190,0.28)",
+      "blockRadius": 5,
+      "glow": 0.5,
+      "pattern": "scanline",
+      "particle": "neon",
+      "vignette": "rgba(0,0,0,0.32)"
+    }
+  ],
+  "colorMarks": {
+    "note": "3 色玩法标识（水/火/冰），恒定值，主题不得覆盖（M-03）；形状与色相双重编码（F-01 / F-08）",
+    "colors": ["#2f8fff", "#ff5a36", "#b7f0ff"],
+    "names": ["水", "火", "冰"],
+    "shapes": ["circle", "triangle", "diamond"],
+    "strokeWidth": 3,
+    "cornerSize": 6
+  },
+  "colorEffects": {
+    "note": "机制→视听映射表（F-08 / N-07）：三色各有专属音效前缀、粒子预设、色调与三段式视觉脚本，禁止复用通用预设",
+    "water": {
+      "colorId": 0, "name": "水 · 涌流", "action": "移",
+      "sfx": "colorWater", "fx": "waterFlow", "tint": "#2f8fff", "mark": "circle",
+      "locate": "column", "actionVisual": "flow", "result": "ripple"
+    },
+    "fire": {
+      "colorId": 1, "name": "火 · 熔爆", "action": "删",
+      "sfx": "colorFire", "fx": "fireBlast", "tint": "#ff5a36", "mark": "triangle",
+      "locate": "cross", "actionVisual": "blast", "result": "scorch"
+    },
+    "ice": {
+      "colorId": 2, "name": "冰 · 结晶", "action": "增",
+      "sfx": "colorIce", "fx": "iceCrystal", "tint": "#b7f0ff", "mark": "diamond",
+      "locate": "holes", "actionVisual": "crystal", "result": "frost"
+    }
+  },
+  "themeLayer": {
+    "note": "S-08 / C-04：base 为常驻底层画布，主题以 globalAlpha 叠加渐显，不再「收束为第 4 款轮换主题」",
+    "baseLayer": "base",
+    "fadeMs": 620,
+    "wipe": "alpha-blend"
+  }
+}

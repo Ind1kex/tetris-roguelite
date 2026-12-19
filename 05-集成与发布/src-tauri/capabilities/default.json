@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "最小权限白名单：仅允许应用自身窗口与自定义命令，默认拒绝任意文件读写 / 网络。",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:app:allow-version",
+    "core:window:allow-set-title",
+    "core:window:allow-is-fullscreen"
+  ]
+}

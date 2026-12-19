@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-11T07:21:35.993Z",
+    "seedBase": 20261211,
+    "runsPerConfig": 1000,
+    "quick": false,
+    "elapsedSec": 17.7,
+    "core": "../../02-前端/src/core/index.ts",
+    "note": "本报告由同一份零 DOM 规则内核产出，未另写规则。"
+  },
+  "thresholds": {
+    "solvability": "100% 通过生成期可解性校验",
+    "deadlockRate": "< 5%",
+    "schoolClearRateSpread": "< 15%",
+    "growthConstraint": "levelFactor < buffFactor 恒成立"
+  },
+  "presetSolvability": {
+    "total": 1200,
+    "passed": 1200,
+    "byLevel": [
+      {
+        "level": 1,
+        "rows": 2,
+        "passed": 200
+      },
+      {
+        "level": 2,
+        "rows": 2,
+        "passed": 200
+      },
+      {
+        "level": 3,
+        "rows": 3,
+        "passed": 200
+      },
+      {
+        "level": 4,
+        "rows": 3,
+        "passed": 200
+      },
+      {
+        "level": 5,
+        "rows": 4,
+        "passed": 200
+      },
+      {
+        "level": 6,
+        "rows": 5,
+        "passed": 200
+      }
+    ]
+  },
+  "growthConstraint": [
+    {
+      "level": 1,
+      "threshold": 1500,
+      "buffFactor": 1.25,
+      "ok": true
+    },
+    {
+      "level": 2,
+      "threshold": 1770,
+      "buffFactor": 1.688,
+      "ok": true
+    },
+    {
+      "level": 3,
+      "threshold": 2040,
+      "buffFactor": 2.363,
+      "ok": true
+    },
+    {
+      "level": 4,
+      "threshold": 2310,
+      "buffFactor": 2.717,
+      "ok": true
+    },
+    {
+      "level": 5,
+      "threshold": 2580,
+      "buffFactor": 2.173,
+      "ok": true
+    },
+    {
+      "level": 6,
+      "threshold": 2850,
+      "buffFactor": 1.851,
+      "ok": true
+    }
+  ],
+  "baseline": {
+    "school": "none",
+    "loadout": [],
+    "runs": 1000,
+    "cleared": 1000,
+    "topOuts": 0,
+    "stalled": 0,
+    "clearRate": 1,
+    "deadlockRate": 0,
+    "avgSteps": 197.934,
+    "minSteps": 61,
+    "avgPieces": 27.309,
+    "avgLines": 10.286,
+    "avgScore": 2635.851,
+    "maxCombo": 5,
+    "maxChain": 2
+  },
+  "schools": [
+    {
+      "school": "complete",
+      "loadout": [
+        "a2",
+        "a1",
+        "a3",
+        "g4"
+      ],
+      "runs": 1000,
+      "cleared": 1000,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 152.417,
+      "minSteps": 56,
+      "avgPieces": 20.846,
+      "avgLines": 7.678,
+      "avgScore": 2439.78,
+      "maxCombo": 4,
+      "maxChain": 2
+    },
+    {
+      "school": "chain",
+      "loadout": [
+        "b1",
+        "b3",
+        "b2",
+        "g4"
+      ],
+      "runs": 1000,
+      "cleared": 1000,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 176.072,
+      "minSteps": 62,
+      "avgPieces": 27.251,
+      "avgLines": 9.258,
+      "avgScore": 2681.884,
+      "maxCombo": 4,
+      "maxChain": 2
+    },
+    {
+      "school": "multiplier",
+      "loadout": [
+        "c1",
+        "c2",
+        "c3",
+        "g4"
+      ],
+      "runs": 1000,
+      "cleared": 1000,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 114.194,
+      "minSteps": 56,
+      "avgPieces": 15.674,
+      "avgLines": 6.365,
+      "avgScore": 2307.529,
+      "maxCombo": 3,
+      "maxChain": 2
+    },
+    {
+      "school": "field",
+      "loadout": [
+        "d1",
+        "d3",
+        "d2",
+        "g4"
+      ],
+      "runs": 1000,
+      "cleared": 999,
+      "topOuts": 1,
+      "stalled": 0,
+      "clearRate": 0.999,
+      "deadlockRate": 0.001,
+      "avgSteps": 175.086,
+      "minSteps": 58,
+      "avgPieces": 24.195,
+      "avgLines": 9.279,
+      "avgScore": 2539.305,
+      "maxCombo": 4,
+      "maxChain": 2
+    },
+    {
+      "school": "brink",
+      "loadout": [
+        "e1",
+        "e3",
+        "e2",
+        "g4"
+      ],
+      "runs": 1000,
+      "cleared": 1000,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 127.303,
+      "minSteps": 32,
+      "avgPieces": 18.663,
+      "avgLines": 6.852,
+      "avgScore": 2410.489,
+      "maxCombo": 3,
+      "maxChain": 2
+    }
+  ],
+  "summary": {
+    "avgDeadlockRate": 0.0002,
+    "schoolClearRateSpread": 0.001,
+    "shortestClearSteps": 32,
+    "baselineAvgSteps": 197.9,
+    "strongestSchool": "倍率流",
+    "strongestAvgSteps": 114.2,
+    "stepDecayByBuff": 0.4231
+  },
+  "verdict": {
+    "solvabilityOK": true,
+    "deadlockOK": true,
+    "spreadOK": true,
+    "growthOK": true
+  }
+}

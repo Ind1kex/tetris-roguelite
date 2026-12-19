@@ -1,0 +1,62 @@
+name: 建议与玩法反馈
+description: 功能建议、玩法 / 难度 / 手感 / 视听反馈（需 GitHub 账号；游戏不会自动上传任何数据）
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出建议或分享试玩感受！提交前请确认：
+        - **不要填写**真实姓名、学号、手机号、邮箱等个人敏感信息；
+        - 本 Issue 将公开在 GitHub 上；游戏本体不采集也不自动上传任何数据。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 反馈类型
+      options:
+        - 功能建议
+        - 玩法机制 / 关卡节奏
+        - 难度与手感（落块、锁定、技能、豆腐工程等）
+        - 视听表现（画面、音效、音乐、字体）
+        - 界面与操作（键位、选牌、暂停、结算）
+        - 文档 / 发布 / 安装
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 游戏版本
+      placeholder: "0.79.0"
+    validations:
+      required: false
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 你的建议或感受
+      description: 你希望改什么 / 保留什么？为什么？
+      placeholder: 请自由描述。
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 当时的场景 / 例子（可选）
+      description: 例如第几关、用了哪个流派、哪张卡牌或技能、剩余多少秒、什么操作下出现的。
+      placeholder: 无
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他补充（可选）
+      description: 截图、参考作品、或你愿意接受的取舍。请不要填写个人敏感信息。
+      placeholder: 无
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我确认以上内容不包含个人敏感信息，并理解该 Issue 将公开可见。
+          required: true

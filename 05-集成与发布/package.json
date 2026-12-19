@@ -1,0 +1,16 @@
+{
+  "name": "tetris-roguelite-desktop",
+  "private": true,
+  "version": "0.79.0",
+  "description": "方块肉鸽 Windows 桌面壳的 Tauri 2 最小构建入口（保持 02-前端 与 src-tauri 分层）",
+  "scripts": {
+    "build:web": "npm --prefix ../02-前端 run build",
+    "standalone:web": "npm --prefix ../02-前端 run standalone",
+    "test:web": "npm --prefix ../02-前端 test",
+    "icons": "node scripts/build-icons.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

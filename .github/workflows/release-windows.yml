@@ -1,0 +1,170 @@
+name: Release Windows
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    name: Build Windows installer & draft release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            02-前端/package-lock.json
+            05-集成与发布/package-lock.json
+
+      - name: Setup Rust stable (x86_64-pc-windows-msvc)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: '05-集成与发布/src-tauri -> target'
+
+      - name: Install frontend dependencies
+        run: npm ci --prefix 02-前端
+
+      - name: Install desktop wrapper dependencies
+        run: npm ci --prefix 05-集成与发布
+
+      - name: Check version consistency
+        run: node 05-集成与发布/scripts/check-version.mjs
+
+      - name: Typecheck
+        run: npm --prefix 02-前端 run typecheck
+
+      - name: Unit tests
+        run: npm --prefix 02-前端 test
+
+      - name: Build frontend (Vite production)
+        run: npm --prefix 02-前端 run build
+
+      - name: Build single-file offline HTML
+        run: npm --prefix 02-前端 run standalone
+
+      - name: Read version for release metadata
+        id: version
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./02-前端/package.json').version")
+          MINOR="${VERSION%.*}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "minor=$MINOR" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: $VERSION (minor $MINOR)"
+
+      - name: Build Tauri app and create draft release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: 05-集成与发布
+          args: --bundles nsis
+          tagName: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', steps.version.outputs.version) }}
+          releaseName: 方块肉鸽 v${{ steps.version.outputs.version }}
+          releaseBody: |
+            ## 方块肉鸽 v${{ steps.version.outputs.version }} · Windows 桌面版
+
+            Windows x64 桌面安装包（Tauri 2）与单文件离线试玩版。网页在线试玩：https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+            ### 下载
+            - **Windows 安装包（主下载，推荐）**：`TetrisRoguelite-${{ steps.version.outputs.version }}-windows-x64-nsis-setup.exe`
+            - **MSI（可选）**：`TetrisRoguelite-${{ steps.version.outputs.version }}-windows-x64-msi.msi`（若本次构建产出）
+            - **单文件离线试玩**：`TetrisRoguelite-${{ steps.version.outputs.version }}-windows-x64-offline.html`（任意现代桌面浏览器双击即玩，无需安装）
+            - **校验和**：`SHA256SUMS.txt`（下载后请核对 SHA-256）
+
+            ### 本版变更（0.79.0）
+            - 暴击音效柔化：仅替换 `crit`（柔和正弦 + 短包络 + 低通），其余音效与混音比例不变。
+            - 双框独立共存：分数达标后棋盘外框持续显示主题多色流动彩框（直到本关结束 / 转场）；高堆距红线 ≤ 2 行时棋盘外沿向内出现呼吸的红色光晕。未达标不显示彩框；最后 3 秒保留 3 / 2 / 1 提示音，与彩框无关。
+            - 棋盘抖动提前到剩余 10 秒：10～3 秒轻档、≤ 3 秒强档；仅中央棋盘抖动，HUD 不动；暂停 / 结束即停止。
+            - 豆腐工程改为约 0.42 秒「生成显形 → 重力下坠 → 落稳」门控，全部落稳后才结算消行 / 得分 / 技能返还；期间输入锁定、关卡计时冻结，暂停可冻结恢复。
+            - 规则、数值与关卡判定与 v0.75 保持一致；本版未重跑全量演算（未改规则 / 数值）。
+
+            ### 安装与 SmartScreen 说明
+            - 本安装包**未签名**。Windows SmartScreen 可能提示「Windows 已保护你的电脑 / 未知发布者」：请先核对下载文件的 SHA-256 与 `SHA256SUMS.txt` 一致，再点击「更多信息 → 仍要运行」。**不要**关闭系统安全设置。
+            - 适用 Windows 10 / 11 x64。若系统缺少 WebView2 运行时，NSIS 安装程序会按默认引导方式联网安装（`downloadBootstrapper`）；离线环境可直接使用单文件离线 HTML。
+            - 卸载：Windows 设置 → 应用 → 已安装的应用 → 方块肉鸽 → 卸载。
+            - 完整操作与限制见仓库 README 与 Pages 站点「安装与运行」小节。
+
+            ### 已知限制
+            - 仅提供 Windows x64 安装包；macOS / Linux 请使用网页版；移动端触控未适配。
+            - 无账号、无在线排行榜、无自动更新器（后续版本需手动下载安装）。
+            - 个人项目，非官方，与 Tetris Company 无关联。
+
+            ### 反馈
+            - 问题反馈 / 建议：${{ github.server_url }}/${{ github.repository }}/issues/new/choose
+            - 源码与许可：${{ github.server_url }}/${{ github.repository }}
+
+            ### 音乐与字体署名
+            - "Voxel Revolution" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 License — http://creativecommons.org/licenses/by/4.0/
+            - Orbitron 字体 — SIL Open Font License 1.1
+          releaseDraft: true
+          prerelease: false
+          uploadUpdaterJson: false
+          uploadUpdaterSignatures: false
+          releaseAssetNamePattern: 'TetrisRoguelite-[version]-[platform]-[arch]-[bundle][setup][ext]'
+
+      - name: Collect release assets (ASCII names) and generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $minor   = "${{ steps.version.outputs.minor }}"
+          $assets  = "release-assets"
+          New-Item -ItemType Directory -Force -Path $assets | Out-Null
+
+          $offlineSrc = "05-集成与发布/方块肉鸽-v$minor-离线试玩.html"
+          if (-not (Test-Path $offlineSrc)) { throw "Offline HTML not found: $offlineSrc" }
+          Copy-Item $offlineSrc "$assets/TetrisRoguelite-$version-windows-x64-offline.html"
+
+          $setup = Get-ChildItem "05-集成与发布/src-tauri/target/release/bundle/nsis/*-setup.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $setup) { throw "NSIS setup.exe not found (primary Windows installer)" }
+          Copy-Item $setup.FullName "$assets/TetrisRoguelite-$version-windows-x64-nsis-setup.exe"
+
+          $msi = Get-ChildItem "05-集成与发布/src-tauri/target/release/bundle/msi/*.msi" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($msi) {
+            Copy-Item $msi.FullName "$assets/TetrisRoguelite-$version-windows-x64-msi.msi"
+          } else {
+            Write-Warning "MSI bundle not produced (optional); NSIS installer is the primary download."
+          }
+
+          $lines = Get-ChildItem $assets -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | Sort-Object Name | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+          }
+          Set-Content -Path "$assets/SHA256SUMS.txt" -Value $lines -Encoding ascii
+          Get-Content "$assets/SHA256SUMS.txt"
+
+      - name: Upload offline HTML and checksums to the draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', steps.version.outputs.version) }}
+          draft: true
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/TetrisRoguelite-${{ steps.version.outputs.version }}-windows-x64-offline.html
+            release-assets/SHA256SUMS.txt
+
+      - name: Upload release assets as workflow artifact (recovery / inspection)
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-assets-v${{ steps.version.outputs.version }}
+          path: release-assets/*
+          retention-days: 14

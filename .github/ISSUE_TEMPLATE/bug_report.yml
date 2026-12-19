@@ -1,0 +1,98 @@
+name: 问题反馈（Bug）
+description: 报告一个可复现的问题或异常（需 GitHub 账号；游戏不会自动上传任何数据）
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认：
+        - 已查看项目 README 与已有 Issue；
+        - **不要填写**真实姓名、学号、手机号、邮箱等个人敏感信息；
+        - 游戏本体没有遥测、不会自动上传数据；此处提交的内容由你主动公开在 GitHub 上。
+  - type: input
+    id: version
+    attributes:
+      label: 游戏版本
+      description: 游戏内「帮助 / 关于」或页面底部显示的版本号
+      placeholder: "0.79.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 使用方式
+      options:
+        - Windows 安装版（NSIS setup.exe）
+        - Windows 安装版（MSI）
+        - 在线试玩（GitHub Pages /play/）
+        - 单文件离线 HTML
+        - 本地开发 / 其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统与浏览器 / 运行环境
+      description: 例如 Windows 11 23H2 x64；Chrome 131；或安装版（WebView2）
+      placeholder: "Windows 11 x64 / Chrome 131"
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: 发生了什么？在哪个界面（主菜单 / 第几关 / 选牌 / 暂停 / 结算）？
+      placeholder: 请尽量具体描述现象。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 一步一步写出如何触发；若不能稳定复现也请说明大概频率。
+      placeholder: |
+        1. 选择平整流并开始游戏
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      placeholder: 你认为应该发生什么？
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      placeholder: 实际发生了什么？是否有报错提示、卡死、黑屏或异常音效？
+    validations:
+      required: true
+  - type: dropdown
+    id: recorder
+    attributes:
+      label: 对局记录器状态
+      description: 主菜单底部 / 暂停页可查看与开关
+      options:
+        - 未开启
+        - 已开启，但未附记录文件
+        - 已开启，并已在下方附上记录 JSON（已自查无敏感信息）
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 截图 / 短视频 / 对局记录（可选）
+      description: 可直接拖拽图片或文本；如附对局记录 JSON，请先自行打开检查，确认不含不想公开的信息。也可只留“无”。
+      placeholder: 无
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我确认以上内容不包含个人敏感信息（真实姓名、学号、手机号、邮箱、住址、账号密码等），并理解该 Issue 将公开可见。
+          required: true

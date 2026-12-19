@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-14T14:14:05.484Z",
+    "version": "v0.2",
+    "seedBase": 20261211,
+    "runsPerConfig": 100,
+    "quick": true,
+    "elapsedSec": 2.1,
+    "core": "../../02-前端/src/core/index.ts",
+    "note": "本报告由同一份零 DOM 规则内核产出，未另写规则。三色体系 / 火十字爆破 / 双向延迟结算全量重跑。"
+  },
+  "thresholds": {
+    "solvability": "100% 通过生成期可解性校验",
+    "deadlockRate": "< 5%",
+    "schoolClearRateSpread": "< 15%",
+    "growthConstraint": "levelFactor < buffFactor 恒成立",
+    "perceptible": "单关每色 ≥ 1 次可见触发"
+  },
+  "parameterCalibration": {
+    "note": "规格 §2.1 / §4：COLOR_TARGET 与 COLOR_EFFECT_GAIN_MUL 由本演算线定值；增益须落在 10～20% 区间，且 X-10 约束不被破坏",
+    "colorTarget": 8,
+    "colorEffectGainMul": 1.15,
+    "gainInRange": true,
+    "effectCellScore": 22,
+    "sampleEffectCellGain10": 253,
+    "levelFactor": 0.18,
+    "growthOK": true
+  },
+  "presetSolvability": {
+    "total": 1200,
+    "passed": 1200,
+    "byLevel": [
+      {
+        "level": 1,
+        "rows": 2,
+        "passed": 200
+      },
+      {
+        "level": 2,
+        "rows": 2,
+        "passed": 200
+      },
+      {
+        "level": 3,
+        "rows": 3,
+        "passed": 200
+      },
+      {
+        "level": 4,
+        "rows": 3,
+        "passed": 200
+      },
+      {
+        "level": 5,
+        "rows": 4,
+        "passed": 200
+      },
+      {
+        "level": 6,
+        "rows": 5,
+        "passed": 200
+      }
+    ]
+  },
+  "growthConstraint": [
+    {
+      "level": 1,
+      "threshold": 1500,
+      "buffFactor": 1.4,
+      "ok": true
+    },
+    {
+      "level": 2,
+      "threshold": 1770,
+      "buffFactor": 1.89,
+      "ok": true
+    },
+    {
+      "level": 3,
+      "threshold": 2040,
+      "buffFactor": 2.731,
+      "ok": true
+    },
+    {
+      "level": 4,
+      "threshold": 2310,
+      "buffFactor": 3.201,
+      "ok": true
+    },
+    {
+      "level": 5,
+      "threshold": 2580,
+      "buffFactor": 2.287,
+      "ok": true
+    },
+    {
+      "level": 6,
+      "threshold": 2850,
+      "buffFactor": 1.985,
+      "ok": true
+    }
+  ],
+  "baseline": {
+    "school": "none",
+    "loadout": [],
+    "runs": 100,
+    "cleared": 100,
+    "topOuts": 0,
+    "stalled": 0,
+    "clearRate": 1,
+    "deadlockRate": 0,
+    "avgSteps": 440.16,
+    "minSteps": 246,
+    "avgPieces": 23.44,
+    "avgLines": 8.94,
+    "avgScore": 2464.61,
+    "maxCombo": 3,
+    "maxChain": 2,
+    "avgColorEffects": 6.13,
+    "minColorEffects": 3,
+    "colorEffectCoverage": 1,
+    "avgByColor": [
+      2.02,
+      2.06,
+      2.05
+    ]
+  },
+  "schools": [
+    {
+      "school": "complete",
+      "loadout": [
+        "a2",
+        "a1",
+        "a3",
+        "g4"
+      ],
+      "runs": 100,
+      "cleared": 100,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 430.7,
+      "minSteps": 171,
+      "avgPieces": 16.42,
+      "avgLines": 6.64,
+      "avgScore": 2208.79,
+      "maxCombo": 2,
+      "maxChain": 2,
+      "avgColorEffects": 6.95,
+      "minColorEffects": 3,
+      "colorEffectCoverage": 1,
+      "avgByColor": [
+        2.35,
+        2.25,
+        2.35
+      ]
+    },
+    {
+      "school": "chain",
+      "loadout": [
+        "b1",
+        "b3",
+        "b2",
+        "g4"
+      ],
+      "runs": 100,
+      "cleared": 100,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 327,
+      "minSteps": 151,
+      "avgPieces": 20.91,
+      "avgLines": 7.01,
+      "avgScore": 2435.31,
+      "maxCombo": 3,
+      "maxChain": 2,
+      "avgColorEffects": 4.44,
+      "minColorEffects": 2,
+      "colorEffectCoverage": 1,
+      "avgByColor": [
+        1.41,
+        1.56,
+        1.47
+      ]
+    },
+    {
+      "school": "multiplier",
+      "loadout": [
+        "c1",
+        "c2",
+        "c3",
+        "g4"
+      ],
+      "runs": 100,
+      "cleared": 100,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 202.17,
+      "minSteps": 64,
+      "avgPieces": 10.95,
+      "avgLines": 4.66,
+      "avgScore": 2194.63,
+      "maxCombo": 3,
+      "maxChain": 2,
+      "avgColorEffects": 2.77,
+      "minColorEffects": 1,
+      "colorEffectCoverage": 1,
+      "avgByColor": [
+        0.94,
+        0.99,
+        0.84
+      ]
+    },
+    {
+      "school": "field",
+      "loadout": [
+        "d1",
+        "d3",
+        "d2",
+        "g4"
+      ],
+      "runs": 100,
+      "cleared": 100,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 348.2,
+      "minSteps": 155,
+      "avgPieces": 18.57,
+      "avgLines": 7.37,
+      "avgScore": 2344.42,
+      "maxCombo": 3,
+      "maxChain": 2,
+      "avgColorEffects": 4.85,
+      "minColorEffects": 2,
+      "colorEffectCoverage": 1,
+      "avgByColor": [
+        1.73,
+        1.59,
+        1.53
+      ]
+    },
+    {
+      "school": "brink",
+      "loadout": [
+        "e1",
+        "e3",
+        "e2",
+        "g4"
+      ],
+      "runs": 100,
+      "cleared": 100,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 309.26,
+      "minSteps": 116,
+      "avgPieces": 11.96,
+      "avgLines": 4.97,
+      "avgScore": 2195.09,
+      "maxCombo": 2,
+      "maxChain": 2,
+      "avgColorEffects": 5.08,
+      "minColorEffects": 2,
+      "colorEffectCoverage": 1,
+      "avgByColor": [
+        1.8,
+        1.78,
+        1.5
+      ]
+    }
+  ],
+  "summary": {
+    "avgDeadlockRate": 0,
+    "schoolClearRateSpread": 0,
+    "shortestClearSteps": 64,
+    "baselineAvgSteps": 440.2,
+    "strongestSchool": "倍率流",
+    "strongestAvgSteps": 202.2,
+    "stepDecayByBuff": 0.5407,
+    "minColorEffectsPerColor": 1,
+    "worstAvgEffectsByColor": {
+      "水": 0.94,
+      "火": 0.99,
+      "冰": 0.84
+    },
+    "avgColorEffectCoverage": 1
+  },
+  "verdict": {
+    "solvabilityOK": true,
+    "deadlockOK": true,
+    "spreadOK": true,
+    "growthOK": true,
+    "perceptibleOK": false
+  }
+}

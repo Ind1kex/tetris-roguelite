@@ -1,0 +1,14 @@
+# 默认按文本处理并统一 LF；以下二进制类型不做行尾转换
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.mp3 binary
+*.pdf binary
+*.zip binary
+*.exe binary
+*.msi binary

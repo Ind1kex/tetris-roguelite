@@ -1,0 +1,4 @@
+{
+  "repository": "OWNER/tetris-roguelite",
+  "description": "唯一仓库配置源：GitHub Actions 自动注入 github.repository；本地构建按 环境变量 GITHUB_REPOSITORY → git remote origin → 本文件 顺序解析；创建仓库后运行 node 05-集成与发布/scripts/set-repository.mjs <owner>/<repo> 替换全部占位。"
+}

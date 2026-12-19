@@ -1,0 +1,46 @@
+# ---- 依赖 ----
+node_modules/
+.pnp/
+.pnp.js
+
+# ---- 构建产物（均可由源码复现；离线单文件通过 GitHub Release 分发）----
+02-前端/dist/
+02-前端/.vite/
+02-前端/*.tsbuildinfo
+05-集成与发布/src-tauri/target/
+05-集成与发布/src-tauri/gen/
+05-集成与发布/site-dist/
+05-集成与发布/release-assets/
+05-集成与发布/_site/
+_site/
+coverage/
+05-集成与发布/smoke-v*/
+05-集成与发布/site-verify/
+05-集成与发布/方块肉鸽-v*.html
+05-集成与发布/交付包/
+05-集成与发布/sim/reports/.shards/
+*.log
+
+# ---- 不公开的本地资料 / 第三方原始素材 / 个人实测数据 ----
+zzz俄罗斯小游戏/
+实测记录及反馈/
+背景音乐/
+
+# ---- 临时文件 / 编辑器 / 系统 ----
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.idea/
+.vscode/
+.tmp-*/
+.env
+.env.*
+!.env.example
+
+# ---- 密钥 / 证书（绝不入库）----
+*.pem
+*.key
+*.pfx
+*.p12
+*.sig

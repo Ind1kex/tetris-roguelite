@@ -1,0 +1,427 @@
+{
+  "version": 6,
+  "note": "WebAudio 实时合成参数（C-05）。v0.79：仅替换 crit 为柔和 sine + 440→659.25Hz + arp [1,1.25,1.5,2] + 20ms 起音 / 140ms 释放 + 1600Hz 低通（去掉高方波刺耳感），其余音效（clear / chain / move 等）与总音量不变。v0.75：音效总线 masterGain 0.32→0.45 并加入软限幅压缩保护（compressor）；move 改 triangle + 900Hz 低通 + 2ms/8ms 包络（同一时间只保留一个 move 声部，不叠加放大）；finaleImpact / finalTick 保留（finalTick 作为常规最后 3 秒 3-2-1 提示音）。",
+  "masterGain": 0.45,
+  "mix": {
+    "maxConcurrentVoices": 24,
+    "voiceGainCap": 0.9,
+    "chainPitchStep": 0.11,
+    "chainBigThreshold": 3,
+    "note": "并发振荡器上限 24；单声部 gain ≤0.9 防削波；连锁音高按 intensity 递进；chain 强度≥3 自动切专属层 chainBig；总线经 compressor 软限幅",
+    "compressor": {
+      "threshold": -8,
+      "knee": 6,
+      "ratio": 8,
+      "attack": 0.003,
+      "release": 0.12,
+      "note": "软限幅/压缩保护（阈值 -8dB、比率 8:1、attack 3ms、release 120ms），防止叠加音效在高音量下削波"
+    }
+  },
+  "events": {
+    "move": {
+      "wave": "triangle",
+      "freq": 220,
+      "to": 190,
+      "dur": 0.035,
+      "gain": 0.13,
+      "attack": 0.002,
+      "release": 0.008,
+      "filter": {
+        "type": "lowpass",
+        "freq": 900,
+        "q": 0.7
+      }
+    },
+    "rotate": {
+      "wave": "triangle",
+      "freq": 380,
+      "to": 520,
+      "dur": 0.07,
+      "gain": 0.2
+    },
+    "harddrop": {
+      "wave": "sine",
+      "freq": 180,
+      "to": 60,
+      "dur": 0.14,
+      "gain": 0.42
+    },
+    "lock": {
+      "wave": "sine",
+      "freq": 140,
+      "to": 90,
+      "dur": 0.08,
+      "gain": 0.24
+    },
+    "hold": {
+      "wave": "triangle",
+      "freq": 300,
+      "to": 440,
+      "dur": 0.1,
+      "gain": 0.2
+    },
+    "clear": {
+      "wave": "triangle",
+      "freq": 520,
+      "to": 880,
+      "dur": 0.2,
+      "gain": 0.34,
+      "arp": [
+        1,
+        1.25,
+        1.5
+      ]
+    },
+    "chain": {
+      "wave": "sawtooth",
+      "freq": 440,
+      "to": 1200,
+      "dur": 0.26,
+      "gain": 0.3,
+      "arp": [
+        1,
+        1.33,
+        1.66,
+        2
+      ]
+    },
+    "chainBig": {
+      "wave": "sawtooth",
+      "freq": 560,
+      "to": 1560,
+      "dur": 0.34,
+      "gain": 0.34,
+      "arp": [
+        1,
+        1.33,
+        1.66,
+        2,
+        2.5
+      ]
+    },
+    "colorWater_locate": {
+      "wave": "sine",
+      "freq": 300,
+      "to": 420,
+      "dur": 0.14,
+      "gain": 0.18
+    },
+    "colorWater_action": {
+      "wave": "sine",
+      "freq": 240,
+      "to": 620,
+      "dur": 0.3,
+      "gain": 0.3,
+      "arp": [
+        1,
+        1.5,
+        2
+      ]
+    },
+    "colorWater_result": {
+      "wave": "triangle",
+      "freq": 520,
+      "to": 340,
+      "dur": 0.18,
+      "gain": 0.2
+    },
+    "colorFire_locate": {
+      "wave": "triangle",
+      "freq": 700,
+      "to": 900,
+      "dur": 0.12,
+      "gain": 0.2
+    },
+    "colorFire_action": {
+      "wave": "sawtooth",
+      "freq": 180,
+      "to": 60,
+      "dur": 0.32,
+      "gain": 0.42,
+      "arp": [
+        1,
+        1,
+        1.5,
+        2
+      ]
+    },
+    "colorFire_result": {
+      "wave": "square",
+      "freq": 420,
+      "to": 160,
+      "dur": 0.16,
+      "gain": 0.22
+    },
+    "colorIce_locate": {
+      "wave": "sine",
+      "freq": 880,
+      "to": 1180,
+      "dur": 0.12,
+      "gain": 0.16
+    },
+    "colorIce_action": {
+      "wave": "triangle",
+      "freq": 660,
+      "to": 1320,
+      "dur": 0.28,
+      "gain": 0.28,
+      "arp": [
+        1,
+        1.5,
+        2
+      ]
+    },
+    "colorIce_result": {
+      "wave": "sine",
+      "freq": 1040,
+      "to": 720,
+      "dur": 0.2,
+      "gain": 0.2
+    },
+    "poolBurst": {
+      "wave": "triangle",
+      "freq": 660,
+      "to": 1320,
+      "dur": 0.24,
+      "gain": 0.32,
+      "arp": [
+        1,
+        1.25,
+        1.5
+      ]
+    },
+    "levelClear": {
+      "wave": "triangle",
+      "freq": 392,
+      "to": 784,
+      "dur": 0.5,
+      "gain": 0.36,
+      "arp": [
+        1,
+        1.25,
+        1.5,
+        2
+      ]
+    },
+    "card": {
+      "wave": "sine",
+      "freq": 520,
+      "to": 780,
+      "dur": 0.16,
+      "gain": 0.28
+    },
+    "cardOffer": {
+      "wave": "triangle",
+      "freq": 440,
+      "to": 660,
+      "dur": 0.2,
+      "gain": 0.26
+    },
+    "reroll": {
+      "wave": "square",
+      "freq": 300,
+      "to": 420,
+      "dur": 0.09,
+      "gain": 0.16
+    },
+    "start": {
+      "wave": "triangle",
+      "freq": 330,
+      "to": 660,
+      "dur": 0.28,
+      "gain": 0.28,
+      "arp": [
+        1,
+        1.33,
+        1.66
+      ]
+    },
+    "go": {
+      "wave": "sine",
+      "freq": 660,
+      "to": 880,
+      "dur": 0.12,
+      "gain": 0.26
+    },
+    "win": {
+      "wave": "triangle",
+      "freq": 523,
+      "to": 1046,
+      "dur": 0.7,
+      "gain": 0.4,
+      "arp": [
+        1,
+        1.25,
+        1.5,
+        2
+      ]
+    },
+    "gameOver": {
+      "wave": "sawtooth",
+      "freq": 300,
+      "to": 80,
+      "dur": 0.6,
+      "gain": 0.3
+    },
+    "cdFull": {
+      "wave": "triangle",
+      "freq": 620,
+      "to": 980,
+      "dur": 0.16,
+      "gain": 0.24,
+      "arp": [
+        1,
+        1.5
+      ]
+    },
+    "colorWater_release": {
+      "wave": "sine",
+      "freq": 280,
+      "to": 700,
+      "dur": 0.28,
+      "gain": 0.34,
+      "arp": [
+        1,
+        1.33,
+        1.66
+      ]
+    },
+    "colorFire_release": {
+      "wave": "sawtooth",
+      "freq": 200,
+      "to": 70,
+      "dur": 0.34,
+      "gain": 0.44,
+      "arp": [
+        1,
+        1,
+        1.5,
+        2
+      ]
+    },
+    "colorIce_release": {
+      "wave": "triangle",
+      "freq": 760,
+      "to": 1420,
+      "dur": 0.3,
+      "gain": 0.3,
+      "arp": [
+        1,
+        1.5,
+        2
+      ]
+    },
+    "crit": {
+      "wave": "sine",
+      "freq": 440,
+      "to": 659.25,
+      "dur": 0.36,
+      "gain": 0.3,
+      "arp": [
+        1,
+        1.25,
+        1.5,
+        2
+      ],
+      "attack": 0.02,
+      "release": 0.14,
+      "filter": {
+        "type": "lowpass",
+        "freq": 1600,
+        "q": 0.5
+      }
+    },
+    "multiplierUp": {
+      "wave": "sine",
+      "freq": 520,
+      "to": 1040,
+      "dur": 0.14,
+      "gain": 0.2,
+      "arp": [
+        1,
+        1.5
+      ]
+    },
+    "goalBurst": {
+      "wave": "triangle",
+      "freq": 523,
+      "to": 1568,
+      "dur": 0.55,
+      "gain": 0.42,
+      "arp": [
+        1,
+        1.25,
+        1.5,
+        2,
+        2.5
+      ]
+    },
+    "qualified": {
+      "wave": "triangle",
+      "freq": 659,
+      "to": 1318,
+      "dur": 0.42,
+      "gain": 0.38,
+      "arp": [
+        1,
+        1.25,
+        1.5,
+        2
+      ]
+    },
+    "exit": {
+      "wave": "sine",
+      "freq": 880,
+      "to": 440,
+      "dur": 0.28,
+      "gain": 0.3,
+      "arp": [
+        1,
+        1.5
+      ]
+    },
+    "timeWarn": {
+      "wave": "square",
+      "freq": 880,
+      "to": 880,
+      "dur": 0.09,
+      "gain": 0.16,
+      "arp": [
+        1,
+        1.5
+      ]
+    },
+    "timeUp": {
+      "wave": "sawtooth",
+      "freq": 220,
+      "to": 110,
+      "dur": 0.5,
+      "gain": 0.28,
+      "arp": [
+        1,
+        0.75
+      ]
+    },
+    "finaleImpact": {
+      "wave": "sine",
+      "freq": 118,
+      "to": 42,
+      "dur": 0.3,
+      "gain": 0.52,
+      "arp": [
+        1,
+        1.5
+      ]
+    },
+    "finalTick": {
+      "wave": "triangle",
+      "freq": 660,
+      "to": 660,
+      "dur": 0.11,
+      "gain": 0.26,
+      "arp": [
+        1
+      ]
+    }
+  }
+}

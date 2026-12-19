@@ -1,0 +1,285 @@
+{
+  "version": 5,
+  "poolSize": 300,
+  "note": "粒子对象池上限 300（C-03）。v0.75：加重落块上方粒子（16 个 / 220-380ms / 30-65px / alpha 0.85-0.90）与消行粒子（clear count 18 / perCell 3），emitter cap 保持不变。",
+  "emitters": {
+    "note": "每类发射器的独立并发上限，防止爆发期糊屏/掉帧（C-01～C-08 集显预算）",
+    "clear": {
+      "cap": 90,
+      "lifeMs": [
+        380,
+        720
+      ]
+    },
+    "chain": {
+      "cap": 110,
+      "lifeMs": [
+        520,
+        980
+      ]
+    },
+    "color": {
+      "cap": 100,
+      "lifeMs": [
+        600,
+        1100
+      ]
+    },
+    "pool": {
+      "cap": 40,
+      "lifeMs": [
+        320,
+        640
+      ]
+    },
+    "lock": {
+      "cap": 40,
+      "lifeMs": [
+        220,
+        380
+      ]
+    },
+    "lockTop": {
+      "cap": 40,
+      "lifeMs": [
+        220,
+        380
+      ]
+    }
+  },
+  "presets": {
+    "clear": {
+      "count": 18,
+      "perCell": 3,
+      "life": [
+        380,
+        720
+      ],
+      "speed": [
+        40,
+        170
+      ],
+      "gravity": 260,
+      "size": [
+        2.4,
+        5.6
+      ],
+      "shape": "square",
+      "spread": 6.283
+    },
+    "chain": {
+      "count": 34,
+      "perCell": 3,
+      "life": [
+        520,
+        980
+      ],
+      "speed": [
+        80,
+        300
+      ],
+      "gravity": 180,
+      "size": [
+        2,
+        7
+      ],
+      "shape": "spark",
+      "spread": 6.283
+    },
+    "rain": {
+      "count": 120,
+      "perCell": 1,
+      "life": [
+        700,
+        1200
+      ],
+      "speed": [
+        280,
+        520
+      ],
+      "gravity": 900,
+      "size": [
+        3,
+        7
+      ],
+      "shape": "square",
+      "spread": 0.7
+    },
+    "waterFlow": {
+      "count": 30,
+      "perCell": 2,
+      "life": [
+        600,
+        1000
+      ],
+      "speed": [
+        30,
+        110
+      ],
+      "gravity": 420,
+      "size": [
+        2,
+        5
+      ],
+      "shape": "square",
+      "spread": 1.2,
+      "tint": "#2f8fff"
+    },
+    "fireBlast": {
+      "count": 42,
+      "perCell": 3,
+      "life": [
+        520,
+        980
+      ],
+      "speed": [
+        120,
+        360
+      ],
+      "gravity": 150,
+      "size": [
+        2,
+        8
+      ],
+      "shape": "spark",
+      "spread": 6.283,
+      "tint": "#ff5a36"
+    },
+    "iceCrystal": {
+      "count": 26,
+      "perCell": 4,
+      "life": [
+        700,
+        1200
+      ],
+      "speed": [
+        20,
+        90
+      ],
+      "gravity": -30,
+      "size": [
+        2,
+        6
+      ],
+      "shape": "star",
+      "spread": 6.283,
+      "tint": "#b7f0ff"
+    },
+    "poolBurst": {
+      "count": 34,
+      "perCell": 0,
+      "life": [
+        320,
+        640
+      ],
+      "speed": [
+        100,
+        260
+      ],
+      "gravity": 60,
+      "size": [
+        2,
+        6
+      ],
+      "shape": "star",
+      "spread": 6.283
+    },
+    "card": {
+      "count": 26,
+      "perCell": 0,
+      "life": [
+        500,
+        900
+      ],
+      "speed": [
+        40,
+        160
+      ],
+      "gravity": 40,
+      "size": [
+        2,
+        5
+      ],
+      "shape": "star",
+      "spread": 6.283
+    },
+    "goalBurst": {
+      "count": 48,
+      "perCell": 0,
+      "life": [
+        420,
+        900
+      ],
+      "speed": [
+        120,
+        340
+      ],
+      "gravity": 20,
+      "size": [
+        2,
+        7
+      ],
+      "shape": "star",
+      "spread": 6.283,
+      "tint": "#6ee7a8"
+    },
+    "crit": {
+      "count": 22,
+      "perCell": 0,
+      "life": [
+        300,
+        620
+      ],
+      "speed": [
+        140,
+        320
+      ],
+      "gravity": 60,
+      "size": [
+        2,
+        6
+      ],
+      "shape": "spark",
+      "spread": 6.283,
+      "tint": "#ffd25e"
+    },
+    "lockTop": {
+      "count": 16,
+      "perCell": 1,
+      "life": [
+        220,
+        380
+      ],
+      "speed": [
+        80,
+        200
+      ],
+      "gravity": -40,
+      "size": [
+        2.4,
+        5
+      ],
+      "shape": "square",
+      "spread": 1.1
+    }
+  },
+  "floatingText": {
+    "life": 900,
+    "rise": 46,
+    "fontSizes": {
+      "combo": 26,
+      "chain": 22,
+      "score": 18,
+      "toast": 15,
+      "demo": 36,
+      "pool": 24,
+      "effect": 22,
+      "goal": 40,
+      "multiplier": 20
+    }
+  },
+  "shake": {
+    "maxOffset": 9,
+    "decay": 6.5
+  }
+}

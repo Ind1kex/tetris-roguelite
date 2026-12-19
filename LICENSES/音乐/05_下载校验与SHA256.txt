@@ -1,0 +1,59 @@
+背景音乐下载校验记录
+生成/下载日期：2026-12-18（Asia/Hong_Kong）
+来源：https://incompetech.com/music/royalty-free/music.html
+许可：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）
+
+说明：以下文件从 Incompetech 官方公开直链下载；下载后计算 SHA-256。文件为原曲 MP3 文件，未作二次转码或剪辑。
+
+[01]
+Game file: 01_Voxel_Revolution_Kevin_MacLeod.mp3
+Title: Voxel Revolution
+Source file: Voxel Revolution.mp3
+Source URL: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Voxel%20Revolution.mp3
+Bytes: 2600392
+Downloaded (HKT): 2026-12-18 19:28:22
+SHA256: 9977D93C698ABACC29E5DA7FF0BCCEE2B8F6DE47ED7E567CB0F1ED9B7564F74E
+
+[02]
+Game file: 02_Laserpack_Kevin_MacLeod.mp3
+Title: Laserpack
+Source file: Laserpack.mp3
+Source URL: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laserpack.mp3
+Bytes: 8283031
+Downloaded (HKT): 2026-12-18 19:29:16
+SHA256: 9DA19607351C507328840537491030D2F31E8EE8F87B8921986A5ED11E1E8359
+
+[03]
+Game file: 03_Ouroboros_Kevin_MacLeod.mp3
+Title: Ouroboros
+Source file: Ouroboros.mp3
+Source URL: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ouroboros.mp3
+Bytes: 6464926
+Downloaded (HKT): 2026-12-18 19:29:44
+SHA256: C9ED09F7086EB9A084A080A2FC2AD4C164DB78FD4078E21C3A5F49CD615A1DF6
+
+[04]
+Game file: 04_Club_Diver_Kevin_MacLeod.mp3
+Title: Club Diver
+Source file: Club Diver.mp3
+Source URL: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Club%20Diver.mp3
+Bytes: 5829600
+Downloaded (HKT): 2026-12-18 19:30:15
+SHA256: 3B8D82E6ED69CBD540E69794A252B7DCED75A0AF838914A094182115AF3EFFB6
+
+[05]
+Game file: 05_Blip_Stream_Kevin_MacLeod.mp3
+Title: Blip Stream
+Source file: Blip Stream.mp3
+Source URL: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Blip%20Stream.mp3
+Bytes: 9117935
+Downloaded (HKT): 2026-12-18 19:30:49
+SHA256: 55F176312181C8711F146EC3FAF7240C2B228C68FDBF8111370B9DCC829AE03A
+
+核验方式（PowerShell）：
+Get-FileHash -Algorithm SHA256 -LiteralPath '<mp3 path>'
+
+备注：
+- 以上长度和校验值对应本次下载到“背景音乐”的文件；
+- 官方授权页、CC BY 4.0 法律文本、曲目元数据和来源网页存档见同目录；
+- Artlist 为订阅制曲库，本次未从其下载任何文件。

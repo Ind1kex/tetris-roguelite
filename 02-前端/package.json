@@ -1,0 +1,24 @@
+{
+  "name": "tetris-roguelite",
+  "private": true,
+  "version": "0.79.0",
+  "type": "module",
+  "description": "方块肉鸽 - 基于俄罗斯方块基础玩法的轻度肉鸽消除游戏（Web 内核）",
+  "scripts": {
+    "assets": "node scripts/sync-assets.mjs",
+    "dev": "npm run assets && vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "standalone": "node build-standalone.mjs",
+    "recorder-smoke": "node scripts/recorder-smoke.mjs",
+    "sim": "tsx ../05-集成与发布/sim/simulate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

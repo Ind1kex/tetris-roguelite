@@ -1,0 +1,460 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-14T14:27:09.392Z",
+    "version": "v0.3",
+    "seedBase": 20261214,
+    "runsPerConfig": 10000,
+    "quick": false,
+    "releaseStrategy": "peakHeight",
+    "elapsedSec": 161.5,
+    "core": "../../02-前端/src/core/index.ts",
+    "note": "本报告由同一份零 DOM 规则内核产出，未另写规则。v0.3 实时倍率池 / 双线制 / 技能 CD 制 / 暴击全量重跑；AI 释放策略只作用于验证侧。"
+  },
+  "thresholds": {
+    "solvability": "100% 通过生成期可解性校验",
+    "deadlockRate": "< 5%",
+    "schoolClearRateSpread": "< 15%",
+    "growthConstraint": "levelFactor < buffFactor 恒成立（旧口径留痕）",
+    "growthConstraintV13": "倍率上限增幅 < 卡牌倍率强度系数增幅（DEC-079）",
+    "perceptible": "单关每色 ≥ 1 次可见触发",
+    "multiplierCap": "最高实时倍率 ≤ ×6"
+  },
+  "parameterCalibration": {
+    "note": "规格 §7 / DEC-075/079：总倍率上限 M 由 X-10 新口径反推 M < 1 + 1/LEVEL_FACTOR；高度系数对齐竞品 364%；暴击基线由卡牌驱动并复核触发率",
+    "multiplierCap": 6,
+    "multiplierCapBound": 6.556,
+    "heightMulStep": 0.264,
+    "heightMulCap": 3.64,
+    "critBaseMul": 1.5,
+    "colorTarget": 6,
+    "colorEffectGainMul": 1.15,
+    "gainInRange": true,
+    "effectCellScore": 22,
+    "sampleEffectCellGain10": 253,
+    "levelFactor": 0.18,
+    "avgMaxMultiplier": 2.09,
+    "avgMaxHeightMul": 1.002,
+    "avgCritCount": 0.59,
+    "avgReleaseCount": 6.03,
+    "avgCdStallLoss": 24.06,
+    "growthOK": true,
+    "growthV13OK": true
+  },
+  "presetSolvability": {
+    "total": 1200,
+    "passed": 1200,
+    "byLevel": [
+      {
+        "level": 1,
+        "rows": 2,
+        "passed": 200
+      },
+      {
+        "level": 2,
+        "rows": 2,
+        "passed": 200
+      },
+      {
+        "level": 3,
+        "rows": 3,
+        "passed": 200
+      },
+      {
+        "level": 4,
+        "rows": 3,
+        "passed": 200
+      },
+      {
+        "level": 5,
+        "rows": 4,
+        "passed": 200
+      },
+      {
+        "level": 6,
+        "rows": 5,
+        "passed": 200
+      }
+    ]
+  },
+  "growthConstraint": [
+    {
+      "level": 1,
+      "threshold": 1500,
+      "buffFactor": 1.4,
+      "ok": true,
+      "v13ok": true,
+      "capGrowth": 0.9,
+      "cardGrowth": 1.96
+    },
+    {
+      "level": 2,
+      "threshold": 1770,
+      "buffFactor": 1.89,
+      "ok": true,
+      "v13ok": true,
+      "capGrowth": 0.9,
+      "cardGrowth": 2.646
+    },
+    {
+      "level": 3,
+      "threshold": 2040,
+      "buffFactor": 2.731,
+      "ok": true,
+      "v13ok": true,
+      "capGrowth": 0.9,
+      "cardGrowth": 3.823
+    },
+    {
+      "level": 4,
+      "threshold": 2310,
+      "buffFactor": 3.201,
+      "ok": true,
+      "v13ok": true,
+      "capGrowth": 0.9,
+      "cardGrowth": 4.482
+    },
+    {
+      "level": 5,
+      "threshold": 2580,
+      "buffFactor": 2.287,
+      "ok": true,
+      "v13ok": true,
+      "capGrowth": 0.9,
+      "cardGrowth": 2.287
+    },
+    {
+      "level": 6,
+      "threshold": 2850,
+      "buffFactor": 1.985,
+      "ok": true,
+      "v13ok": true,
+      "capGrowth": 0.9,
+      "cardGrowth": 1.985
+    }
+  ],
+  "heightReachability": {
+    "line": 10,
+    "samples": [
+      {
+        "height": 0,
+        "mul": 1
+      },
+      {
+        "height": 1,
+        "mul": 1
+      },
+      {
+        "height": 2,
+        "mul": 1
+      },
+      {
+        "height": 3,
+        "mul": 1
+      },
+      {
+        "height": 4,
+        "mul": 1
+      },
+      {
+        "height": 5,
+        "mul": 1
+      },
+      {
+        "height": 6,
+        "mul": 1
+      },
+      {
+        "height": 7,
+        "mul": 1
+      },
+      {
+        "height": 8,
+        "mul": 1
+      },
+      {
+        "height": 9,
+        "mul": 1
+      },
+      {
+        "height": 10,
+        "mul": 1
+      },
+      {
+        "height": 11,
+        "mul": 1.264
+      },
+      {
+        "height": 12,
+        "mul": 1.528
+      },
+      {
+        "height": 13,
+        "mul": 1.792
+      },
+      {
+        "height": 14,
+        "mul": 2.056
+      },
+      {
+        "height": 15,
+        "mul": 2.32
+      },
+      {
+        "height": 16,
+        "mul": 2.584
+      },
+      {
+        "height": 17,
+        "mul": 2.848
+      },
+      {
+        "height": 18,
+        "mul": 3.112
+      },
+      {
+        "height": 19,
+        "mul": 3.376
+      },
+      {
+        "height": 20,
+        "mul": 3.64
+      }
+    ],
+    "monotone": true,
+    "reachesCap": true
+  },
+  "baseline": {
+    "school": "none",
+    "loadout": [],
+    "runs": 10000,
+    "cleared": 10000,
+    "topOuts": 0,
+    "stalled": 0,
+    "clearRate": 1,
+    "deadlockRate": 0,
+    "avgSteps": 482.1156,
+    "minSteps": 122,
+    "avgPieces": 22.3976,
+    "avgLines": 8.4824,
+    "avgScore": 2435.4447,
+    "maxCombo": 3,
+    "maxChain": 2,
+    "avgColorEffects": 7.2225,
+    "minColorEffects": 2,
+    "colorEffectCoverage": 1,
+    "avgByColor": [
+      2.45,
+      2.38,
+      2.39
+    ],
+    "avgMaxMultiplier": 1.491,
+    "avgMaxHeightMul": 1.002,
+    "avgCritCount": 0,
+    "avgReleaseCount": 7.22,
+    "avgCdStallLoss": 20.14
+  },
+  "schools": [
+    {
+      "school": "complete",
+      "loadout": [
+        "a2",
+        "a1",
+        "a3",
+        "g4"
+      ],
+      "runs": 10000,
+      "cleared": 10000,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 492.7005,
+      "minSteps": 133,
+      "avgPieces": 16.6817,
+      "avgLines": 6.6306,
+      "avgScore": 2245.7833,
+      "maxCombo": 3,
+      "maxChain": 2,
+      "avgColorEffects": 8.2224,
+      "minColorEffects": 2,
+      "colorEffectCoverage": 1,
+      "avgByColor": [
+        2.87,
+        2.72,
+        2.64
+      ],
+      "avgMaxMultiplier": 1.809,
+      "avgMaxHeightMul": 1,
+      "avgCritCount": 0.63,
+      "avgReleaseCount": 8.22,
+      "avgCdStallLoss": 44.95
+    },
+    {
+      "school": "chain",
+      "loadout": [
+        "b1",
+        "b3",
+        "b2",
+        "g4"
+      ],
+      "runs": 10000,
+      "cleared": 9997,
+      "topOuts": 3,
+      "stalled": 0,
+      "clearRate": 0.9997,
+      "deadlockRate": 0.0003,
+      "avgSteps": 389.0599,
+      "minSteps": 31,
+      "avgPieces": 20.8204,
+      "avgLines": 6.9343,
+      "avgScore": 2439.7745,
+      "maxCombo": 4,
+      "maxChain": 2,
+      "avgColorEffects": 5.735,
+      "minColorEffects": 0,
+      "colorEffectCoverage": 0.9981,
+      "avgByColor": [
+        1.96,
+        1.87,
+        1.91
+      ],
+      "avgMaxMultiplier": 1.949,
+      "avgMaxHeightMul": 1.003,
+      "avgCritCount": 0.55,
+      "avgReleaseCount": 5.74,
+      "avgCdStallLoss": 17.92
+    },
+    {
+      "school": "multiplier",
+      "loadout": [
+        "c1",
+        "c2",
+        "c3",
+        "g4"
+      ],
+      "runs": 10000,
+      "cleared": 10000,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 228.1561,
+      "minSteps": 31,
+      "avgPieces": 10.6199,
+      "avgLines": 4.5571,
+      "avgScore": 2163.6025,
+      "maxCombo": 3,
+      "maxChain": 2,
+      "avgColorEffects": 3.4197,
+      "minColorEffects": 0,
+      "colorEffectCoverage": 0.9996,
+      "avgByColor": [
+        1.2,
+        1.16,
+        1.06
+      ],
+      "avgMaxMultiplier": 2.971,
+      "avgMaxHeightMul": 1.001,
+      "avgCritCount": 0.9,
+      "avgReleaseCount": 3.42,
+      "avgCdStallLoss": 10.02
+    },
+    {
+      "school": "field",
+      "loadout": [
+        "d1",
+        "d3",
+        "d2",
+        "g4"
+      ],
+      "runs": 10000,
+      "cleared": 10000,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 392.4526,
+      "minSteps": 67,
+      "avgPieces": 18.1128,
+      "avgLines": 7.0645,
+      "avgScore": 2320.7473,
+      "maxCombo": 4,
+      "maxChain": 2,
+      "avgColorEffects": 5.8906,
+      "minColorEffects": 1,
+      "colorEffectCoverage": 1,
+      "avgByColor": [
+        2,
+        1.96,
+        1.92
+      ],
+      "avgMaxMultiplier": 1.889,
+      "avgMaxHeightMul": 1.002,
+      "avgCritCount": 0.55,
+      "avgReleaseCount": 5.89,
+      "avgCdStallLoss": 16.52
+    },
+    {
+      "school": "brink",
+      "loadout": [
+        "e1",
+        "e3",
+        "e2",
+        "g4"
+      ],
+      "runs": 10000,
+      "cleared": 10000,
+      "topOuts": 0,
+      "stalled": 0,
+      "clearRate": 1,
+      "deadlockRate": 0,
+      "avgSteps": 337.3428,
+      "minSteps": 76,
+      "avgPieces": 12.0576,
+      "avgLines": 5.0585,
+      "avgScore": 2189.1832,
+      "maxCombo": 3,
+      "maxChain": 2,
+      "avgColorEffects": 5.6887,
+      "minColorEffects": 1,
+      "colorEffectCoverage": 1,
+      "avgByColor": [
+        2.05,
+        1.92,
+        1.71
+      ],
+      "avgMaxMultiplier": 2.429,
+      "avgMaxHeightMul": 1.001,
+      "avgCritCount": 0.91,
+      "avgReleaseCount": 5.69,
+      "avgCdStallLoss": 34.81
+    }
+  ],
+  "summary": {
+    "avgDeadlockRate": 0,
+    "schoolClearRateSpread": 0.0003,
+    "shortestClearSteps": 31,
+    "baselineAvgSteps": 482.1,
+    "strongestSchool": "倍率流",
+    "strongestAvgSteps": 228.2,
+    "stepDecayByBuff": 0.5268,
+    "minColorEffectsPerColor": 1,
+    "worstAvgEffectsByColor": {
+      "水": 1.2,
+      "火": 1.16,
+      "冰": 1.06
+    },
+    "avgColorEffectCoverage": 0.9996
+  },
+  "verdict": {
+    "solvabilityOK": true,
+    "deadlockOK": true,
+    "spreadOK": true,
+    "growthOK": true,
+    "growthV13OK": true,
+    "perceptibleOK": true,
+    "multiplierCapOK": true,
+    "critBaselineOK": true,
+    "heightReachOK": true
+  }
+}
