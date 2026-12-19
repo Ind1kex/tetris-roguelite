@@ -8,6 +8,7 @@ TypeScript + Canvas 2D + DOM HUD + Tauri 2；离线可玩，无账号、无遥�
 [在线试玩](https://Ind1kex.github.io/tetris-roguelite/play/) ·
 [下载 Windows 版](https://github.com/Ind1kex/tetris-roguelite/releases/latest) ·
 [问题与建议](https://github.com/Ind1kex/tetris-roguelite/issues/new/choose) ·
+[集中反馈帖（可附图/记录）](https://github.com/Ind1kex/tetris-roguelite/issues/1) ·
 [更新日志](CHANGELOG.md)
 
 > 本仓库为个人项目，非官方作品，与 The Tetris Company 无关联、赞助或授权关系。  
@@ -88,7 +89,7 @@ npm --prefix 05-集成与发布 run tauri -- build --bundles nsis
 
 - Windows 安装包由 `.github/workflows/release-windows.yml` 在 `windows-latest` 上构建，生成草稿 Release；验收后由维护者发布。
 - GitHub Pages 由 `.github/workflows/pages.yml` 从 `05-集成与发布/site/` 组装并部署；仓库 Pages 的 Source 需设为 **GitHub Actions**。
-- 问题与建议统一通过 [GitHub Issues](https://github.com/Ind1kex/tetris-roguelite/issues/new/choose) 提交；需要 GitHub 账号。请不要在公开 Issue 中填写真实姓名、学号、手机号、邮箱等个人信息。
+- 问题与建议通过 [GitHub Issues](https://github.com/Ind1kex/tetris-roguelite/issues/new/choose) 表单提交，或直接在 [置顶集中反馈帖](https://github.com/Ind1kex/tetris-roguelite/issues/1) 评论；可附截图、对局记录 JSON/MD。需要 GitHub 账号。请不要在公开 Issue 中填写真实姓名、学号、手机号、邮箱等个人信息。
 - 游戏无账号、无遥测、无自动上传；本地保存内容与隐私说明见 [PRIVACY.md](PRIVACY.md)。
 
 ## 已知限制
