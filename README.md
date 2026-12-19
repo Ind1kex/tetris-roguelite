@@ -11,7 +11,7 @@ TypeScript + Canvas 2D + DOM HUD + Tauri 2；离线可玩，无账号、无遥�
 [更新日志](CHANGELOG.md)
 
 > 本仓库为个人项目，非官方作品，与 The Tetris Company 无关联、赞助或授权关系。  
-> 在线试玩、下载与 Issues 链接中的 `OWNER` 在仓库创建后需替换为真实 GitHub 用户名。
+> 项目仓库：<https://github.com/Ind1kex/tetris-roguelite>
 
 ## 游戏截图
 
